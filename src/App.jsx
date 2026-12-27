@@ -24,6 +24,7 @@ function App() {
   const [category, setCategory] = useState('仕事')
   const [filterCategory, setFilterCategory] = useState(null)
   const [editingId, setEditingId] = useState(null)
+  const [searchKeyword, setSearchKeyword] = useState('')
 
   useEffect(() => {
     try {
@@ -74,9 +75,14 @@ function App() {
     setCategory('仕事')
   }
 
-  const filteredMemos = filterCategory
-    ? memos.filter(memo => memo.category === filterCategory)
-    : memos
+  const filteredMemos = memos.filter(memo => {
+    if (filterCategory && memo.category !== filterCategory) return false
+    if (searchKeyword.trim()) {
+      const keyword = searchKeyword.trim().toLowerCase()
+      return memo.title.toLowerCase().includes(keyword) || memo.content.toLowerCase().includes(keyword)
+    }
+    return true
+  })
 
   const handleDelete = (id) => {
     setMemos(memos.filter(memo => memo.id !== id))
@@ -129,6 +135,16 @@ function App() {
           )}
         </div>
       </form>
+
+      <div className="search-bar">
+        <input
+          type="text"
+          className="input-search"
+          placeholder="キーワードで検索..."
+          value={searchKeyword}
+          onChange={(e) => setSearchKeyword(e.target.value)}
+        />
+      </div>
 
       <div className="filter-bar">
         <button
