@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>スカイライン・テクノロジーズ | Skyline Technologies</title>
+  <style>
+    :root {
+      --primary: #0f172a;
+      --accent: #3b82f6;
+      --accent-dark: #2563eb;
+      --surface: #f8fafc;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --white: #ffffff;
+      --border: #e2e8f0;
+      --gradient-start: #0f172a;
+      --gradient-end: #1e3a5f;
+    }
+
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Hiragino Kaku Gothic ProN", "Noto Sans JP", "メイリオ", sans-serif;
+      color: var(--text);
+      line-height: 1.8;
+      background: var(--white);
+    }
+
+    /* ── Header ── */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .logo {
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: var(--white);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    nav {
+      display: flex;
+      gap: 32px;
+    }
+
+    nav a {
+      color: rgba(255, 255, 255, 0.7);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--white);
+    }
+
+    .hamburger {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--white);
+      margin: 5px 0;
+      transition: 0.3s;
+    }
+
+    /* ── Hero ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+      position: relative;
+      overflow: hidden;
+      padding: 100px 16px 80px;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: -50%;
+      right: -20%;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.15), transparent 70%);
+      border-radius: 50%;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      bottom: -30%;
+      left: -10%;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.1), transparent 70%);
+      border-radius: 50%;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 720px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.25rem);
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.3;
+      margin-bottom: 24px;
+      letter-spacing: 0.02em;
+    }
+
+    .hero p {
+      font-size: clamp(1rem, 2vw, 1.125rem);
+      color: rgba(255, 255, 255, 0.7);
+      margin-bottom: 40px;
+      line-height: 1.9;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 32px;
+      border-radius: 8px;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--white);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 16px rgba(59, 130, 246, 0.4);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--white);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    /* ── Sections common ── */
+    section {
+      padding: 96px 16px;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: clamp(1.5rem, 3.5vw, 2.25rem);
+      font-weight: 800;
+      line-height: 1.3;
+      margin-bottom: 16px;
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+      max-width: 600px;
+      margin-bottom: 56px;
+      font-size: 1rem;
+    }
+
+    /* ── About ── */
+    .about {
+      background: var(--surface);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .about-visual {
+      background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+      border-radius: 16px;
+      aspect-ratio: 4 / 3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-visual::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.03) 0, rgba(255,255,255,0.03) 1px, transparent 1px, transparent 40px),
+        repeating-linear-gradient(0deg, rgba(255,255,255,0.03) 0, rgba(255,255,255,0.03) 1px, transparent 1px, transparent 40px);
+    }
+
+    .about-visual svg {
+      position: relative;
+      z-index: 1;
+      width: 120px;
+      height: 120px;
+      opacity: 0.6;
+    }
+
+    .about-text h2 {
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 800;
+      margin-bottom: 20px;
+    }
+
+    .about-text p {
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 32px;
+    }
+
+    .stat-number {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .stat-label {
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+    }
+
+    /* ── Services ── */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .service-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 36px 28px;
+      transition: all 0.25s;
+    }
+
+    .service-card:hover {
+      border-color: var(--accent);
+      box-shadow: 0 8px 32px rgba(59, 130, 246, 0.08);
+      transform: translateY(-2px);
+    }
+
+    .service-icon {
+      width: 48px;
+      height: 48px;
+      background: rgba(59, 130, 246, 0.08);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .service-icon svg {
+      width: 24px;
+      height: 24px;
+      color: var(--accent);
+    }
+
+    .service-card h3 {
+      font-size: 1.125rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .service-card p {
+      color: var(--text-muted);
+      font-size: 0.9375rem;
+      line-height: 1.8;
+    }
+
+    /* ── Works ── */
+    .works {
+      background: var(--surface);
+    }
+
+    .works-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .work-card {
+      background: var(--white);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      transition: all 0.25s;
+    }
+
+    .work-card:hover {
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.06);
+      transform: translateY(-2px);
+    }
+
+    .work-thumb {
+      aspect-ratio: 16 / 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      font-weight: 800;
+      color: rgba(255, 255, 255, 0.5);
+      letter-spacing: 0.05em;
+    }
+
+    .work-thumb-1 { background: linear-gradient(135deg, #1e3a5f, #3b82f6); }
+    .work-thumb-2 { background: linear-gradient(135deg, #064e3b, #10b981); }
+    .work-thumb-3 { background: linear-gradient(135deg, #581c87, #a855f7); }
+
+    .work-body {
+      padding: 24px;
+    }
+
+    .work-tag {
+      display: inline-block;
+      font-size: 0.6875rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: rgba(59, 130, 246, 0.08);
+      padding: 3px 10px;
+      border-radius: 100px;
+      margin-bottom: 10px;
+    }
+
+    .work-card h3 {
+      font-size: 1.0625rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .work-card p {
+      color: var(--text-muted);
+      font-size: 0.875rem;
+    }
+
+    /* ── Team ── */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px;
+    }
+
+    .team-card {
+      text-align: center;
+    }
+
+    .team-avatar {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      margin: 0 auto 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    .avatar-1 { background: linear-gradient(135deg, #1e40af, #3b82f6); }
+    .avatar-2 { background: linear-gradient(135deg, #065f46, #10b981); }
+    .avatar-3 { background: linear-gradient(135deg, #7c2d12, #f97316); }
+    .avatar-4 { background: linear-gradient(135deg, #581c87, #a855f7); }
+
+    .team-card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .team-role {
+      font-size: 0.8125rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .team-desc {
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+    }
+
+    /* ── Contact ── */
+    .contact {
+      background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+      text-align: center;
+    }
+
+    .contact .section-label {
+      color: rgba(59, 130, 246, 0.8);
+    }
+
+    .contact .section-title {
+      color: var(--white);
+    }
+
+    .contact .section-desc {
+      color: rgba(255, 255, 255, 0.6);
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .contact-info {
+      display: flex;
+      gap: 48px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 40px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 0.9375rem;
+    }
+
+    .contact-item svg {
+      width: 20px;
+      height: 20px;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* ── Footer ── */
+    footer {
+      background: #0a0f1a;
+      padding: 40px 16px;
+      text-align: center;
+    }
+
+    footer p {
+      color: rgba(255, 255, 255, 0.4);
+      font-size: 0.8125rem;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 900px) {
+      nav { display: none; }
+      .hamburger { display: block; }
+      .about-grid { grid-template-columns: 1fr; gap: 40px; }
+      .services-grid { grid-template-columns: 1fr 1fr; }
+      .works-grid { grid-template-columns: 1fr 1fr; }
+      .team-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
+    }
+
+    @media (max-width: 600px) {
+      .services-grid { grid-template-columns: 1fr; }
+      .works-grid { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+      .contact-info { flex-direction: column; align-items: center; gap: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="header-inner">
+      <a href="#" class="logo"><span>SKYLINE</span> TECHNOLOGIES</a>
+      <nav>
+        <a href="#about">会社概要</a>
+        <a href="#services">サービス</a>
+        <a href="#works">実績</a>
+        <a href="#team">チーム</a>
+        <a href="#contact">お問い合わせ</a>
+      </nav>
+      <button class="hamburger" aria-label="メニュー" onclick="document.querySelector('nav').style.display = document.querySelector('nav').style.display === 'flex' ? 'none' : 'flex'">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>テクノロジーで、<br>ビジネスの地平線を拓く。</h1>
+      <p>スカイライン・テクノロジーズは、クラウドネイティブなシステム設計と<br>AI活用で企業のデジタル変革を加速するソフトウェア開発会社です。</p>
+      <div class="hero-buttons">
+        <a href="#contact" class="btn btn-primary">お問い合わせ</a>
+        <a href="#services" class="btn btn-outline">サービスを見る</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-visual">
+          <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M60 10L110 35V85L60 110L10 85V35L60 10Z" stroke="white" stroke-width="2" fill="none"/>
+            <path d="M60 10V110" stroke="white" stroke-width="1" opacity="0.4"/>
+            <path d="M10 35L110 85" stroke="white" stroke-width="1" opacity="0.4"/>
+            <path d="M110 35L10 85" stroke="white" stroke-width="1" opacity="0.4"/>
+            <circle cx="60" cy="60" r="16" stroke="white" stroke-width="2" fill="none"/>
+          </svg>
+        </div>
+        <div class="about-text">
+          <span class="section-label">About Us</span>
+          <h2>技術の力で、<br>未来を設計する</h2>
+          <p>2018年の創業以来、スカイライン・テクノロジーズはエンタープライズ向けシステム開発を中心に、 100社以上の企業のデジタル変革を支援してきました。</p>
+          <p>最新のクラウド技術とAIを組み合わせた設計アプローチで、スケーラブルかつ保守性の高いシステムを構築します。</p>
+          <div class="stats">
+            <div>
+              <div class="stat-number">120+</div>
+              <div class="stat-label">導入実績</div>
+            </div>
+            <div>
+              <div class="stat-number">45名</div>
+              <div class="stat-label">エンジニア</div>
+            </div>
+            <div>
+              <div class="stat-number">99.9%</div>
+              <div class="stat-label">稼働率</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services">
+    <div class="container">
+      <span class="section-label">Services</span>
+      <h2 class="section-title">事業領域</h2>
+      <p class="section-desc">クラウド設計からAI実装まで、ソフトウェア開発のあらゆるフェーズをワンストップで支援します。</p>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <h3>業務システム開発</h3>
+          <p>基幹系・業務系システムの設計からリリースまで。既存システムのモダナイゼーションにも対応します。</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+          </div>
+          <h3>クラウドインフラ構築</h3>
+          <p>AWS / GCP / Azure を活用した高可用性インフラの設計・構築・運用。IaCによる再現性の高い環境管理。</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          </div>
+          <h3>AI / データ活用</h3>
+          <p>生成AI・機械学習モデルの組み込みからデータパイプライン構築まで。ビジネス成果に直結するAI実装。</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </div>
+          <h3>Web / モバイルアプリ</h3>
+          <p>React / Next.js / Flutter によるモダンなフロントエンド開発。UX設計から運用まで伴走します。</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3>セキュリティ</h3>
+          <p>脆弱性診断・ペネトレーションテスト・セキュリティ設計レビュー。安全なプロダクトづくりを支援。</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          </div>
+          <h3>技術コンサルティング</h3>
+          <p>技術選定・アーキテクチャ設計・開発プロセス改善。CTOが不在でも意思決定できる体制を構築。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Works -->
+  <section class="works" id="works">
+    <div class="container">
+      <span class="section-label">Works</span>
+      <h2 class="section-title">導入事例</h2>
+      <p class="section-desc">さまざまな業界のクライアントとともに、テクノロジーでビジネス課題を解決してきました。</p>
+      <div class="works-grid">
+        <div class="work-card">
+          <div class="work-thumb work-thumb-1">01</div>
+          <div class="work-body">
+            <span class="work-tag">製造業</span>
+            <h3>生産管理システム刷新</h3>
+            <p>レガシーシステムからクラウドネイティブへの移行。リードタイムを40%短縮。</p>
+          </div>
+        </div>
+        <div class="work-card">
+          <div class="work-thumb work-thumb-2">02</div>
+          <div class="work-body">
+            <span class="work-tag">金融</span>
+            <h3>AI審査モデル構築</h3>
+            <p>融資審査にMLモデルを導入。審査精度の向上と処理時間の60%削減を実現。</p>
+          </div>
+        </div>
+        <div class="work-card">
+          <div class="work-thumb work-thumb-3">03</div>
+          <div class="work-body">
+            <span class="work-tag">小売</span>
+            <h3>EC基盤リプレイス</h3>
+            <p>ヘッドレスコマース化でサイト表示速度3倍、コンバージョン率25%向上。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team -->
+  <section id="team">
+    <div class="container">
+      <span class="section-label">Team</span>
+      <h2 class="section-title">経営チーム</h2>
+      <p class="section-desc">多様なバックグラウンドを持つ経営陣が、技術とビジネスの両面からプロジェクトをリードします。</p>
+      <div class="team-grid">
+        <div class="team-card">
+          <div class="team-avatar avatar-1">高</div>
+          <h3>高橋 誠一</h3>
+          <div class="team-role">CEO / Founder</div>
+          <p class="team-desc">元大手SIer出身。エンタープライズ開発15年の経験を持ち、2018年に創業。</p>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar avatar-2">佐</div>
+          <h3>佐藤 美咲</h3>
+          <div class="team-role">CTO</div>
+          <p class="team-desc">クラウドアーキテクチャの専門家。AWS Hero認定。OSS活動にも積極的に参加。</p>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar avatar-3">田</div>
+          <h3>田中 健太</h3>
+          <div class="team-role">VP of Engineering</div>
+          <p class="team-desc">アジャイル開発のエキスパート。チームビルディングと技術的負債の解消が得意領域。</p>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar avatar-4">鈴</div>
+          <h3>鈴木 あかり</h3>
+          <div class="team-role">Head of AI</div>
+          <p class="team-desc">東大AI研究室出身。自然言語処理と生成AIの産業応用を専門とする。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <span class="section-label">Contact</span>
+      <h2 class="section-title">お問い合わせ</h2>
+      <p class="section-desc">プロジェクトのご相談・お見積もりなど、お気軽にご連絡ください。</p>
+      <a href="mailto:info@skyline-tech.example.jp" class="btn btn-primary">メールで相談する</a>
+      <div class="contact-info">
+        <div class="contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          〒150-0001 東京都渋谷区神宮前3-1-1
+        </div>
+        <div class="contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          03-1234-5678
+        </div>
+        <div class="contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          info@skyline-tech.example.jp
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2024 Skyline Technologies Inc. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
