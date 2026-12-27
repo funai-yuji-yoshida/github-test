@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react'
 import './App.css'
 
+const STORAGE_KEY = 'memos'
+
 const CATEGORIES = [
   { value: '仕事', label: '仕事' },
   { value: '個人', label: '個人' },
@@ -9,8 +11,13 @@ const CATEGORIES = [
 
 function App() {
   const [memos, setMemos] = useState(() => {
-    const saved = localStorage.getItem('memos')
-    return saved ? JSON.parse(saved) : []
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY)
+      return saved ? JSON.parse(saved) : []
+    } catch (e) {
+      console.error('メモの読み込みに失敗しました', e)
+      return []
+    }
   })
   const [title, setTitle] = useState('')
   const [content, setContent] = useState('')
@@ -19,7 +26,11 @@ function App() {
   const [editingId, setEditingId] = useState(null)
 
   useEffect(() => {
-    localStorage.setItem('memos', JSON.stringify(memos))
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(memos))
+    } catch (e) {
+      console.error('メモの保存に失敗しました', e)
+    }
   }, [memos])
 
   const handleSubmit = (e) => {
@@ -81,7 +92,7 @@ function App() {
 
   return (
     <div className="app">
-      <h1>Memo App</h1>
+      <h1>メモアプリ</h1>
 
       <form className="memo-form" onSubmit={handleSubmit}>
         <input
